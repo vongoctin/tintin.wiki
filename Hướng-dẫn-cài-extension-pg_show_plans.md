@@ -7,7 +7,7 @@ Từ trước đến nay, chúng ta không có cách nào theo dõi các SQL Exe
 # 2. Cách cài đặt pg_show_plans tool
 ## Bước 1: download gói pg_show_plans 
 `$ sudo git clone https://github.com/cybertec-postgresql/pg_show_plans.git`<br>
-![](https://www.postgresql.vn/blog/images/psp_step01.jpg)<br>
+![](https://www.postgresql.vn/blog/images/psp_step01.jpg) <br>
 ## Bước 2: Cài đặt pg_show_plans
 `$ cd pg_show_plans`<br>					
 `$ sudo make` <br>					
