@@ -48,3 +48,12 @@ Bây giờ chúng ta tiến hành cấu hình mô hình master-slave:
 ### step 05: Khởi động lại postgresql database
 `$ sudo systemctl restart postgresql`<br>
 ![](https://www.postgresql.vn/blog/images/master_slave01.jpg)
+<br>
+<br>
+## Thực hiện cấu hình cho slave node
+### step 01: Dừng chạy postgresql
+`$ sudo systemctl stop postgresql`<br>
+### step 02: Xóa tất cả file trong thư mục data 
+`rm -rf /usr/local/pgsql/data/*`<br>
+### step 03: Copy tất cả file từ thư mục data của master node sang slave node
+
