@@ -59,8 +59,8 @@ Bây giờ chúng ta tiến hành cấu hình mô hình master-slave:
 `$ pg_basebackup -h 10.133.36.95 -U replica -p 5432 -D /usr/local/pgsql/data -Fp -Xs -P -R`<br>
 ![](https://www.postgresql.vn/blog/images/master_slave03.jpg)
 ### step 04: Tạo file standby.signal 
-(Chú ý: đây là điểm khác biệt của version 12 so với các version trước)
-`touch /usr/local/pgsql/data/standby.signal`
+(Chú ý: đây là điểm khác biệt của version 12 so với các version trước)<br>
+`touch /usr/local/pgsql/data/standby.signal`<br>
 ### step 05: Thực hiện khai báo cấu hình vào file config postgres
 `$ cd /usr/local/pgsql/data`<br>
 `$ vim postgresql.conf`<br>
@@ -77,3 +77,5 @@ Bây giờ chúng ta tiến hành cấu hình mô hình master-slave:
 ## Kiểm tra lại kết quả
 `$ psql -x -c "select * from pg_stat_replication"` <br>
 ![](https://www.postgresql.vn/blog/images/master_slavecheck.jpg)
+<br>
+**Như vậy bạn đã cấu hình xong mô hình master-slave cho postgresql version 12. Và bạn thấy điểm khác biệt là vesion 12 sẽ không còn file recovery.conf như các version trước nữa.Hãy khám phá thêm những điểm khác biệt của version 12 ở các bài viết tiếp nhé**
