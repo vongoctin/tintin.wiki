@@ -56,4 +56,24 @@ Bây giờ chúng ta tiến hành cấu hình mô hình master-slave:
 ### step 02: Xóa tất cả file trong thư mục data 
 `rm -rf /usr/local/pgsql/data/*`<br>
 ### step 03: Copy tất cả file từ thư mục data của master node sang slave node
+`$ pg_basebackup -h 10.133.36.95 -U replica -p 5432 -D /usr/local/pgsql/data -Fp -Xs -P -R`<br>
+![](https://www.postgresql.vn/blog/images/master_slave03.jpg)
+### step 04: Tạo file standby.signal 
+(Chú ý: đây là điểm khác biệt của version 12 so với các version trước)
+`touch /usr/local/pgsql/data/standby.signal`
+### step 05: Thực hiện khai báo cấu hình vào file config postgres
+`$ cd /usr/local/pgsql/data`<br>
+`$ vim postgresql.conf`<br>
+`listen_addresses = '10.133.36.96'`<br>
+`hot_standby = on`<br>
+<br>
+`$ cd /usr/local/pgsql/data`<br>
+`$ vim postgresql.auto.conf`<br>
+`	primary_conninfo = 'user=replica password=root host=10.133.36.95 port=5432 sslmode=prefer sslcompression=0 gssencmode=disable target_session_attrs=any application_name=slave_db'`<br>
 
+### step 06: khởi động postgresql service
+`sudo systemctl start postgresql`<br>
+ <br>
+## Kiểm tra lại kết quả
+`$ psql -x -c "select * from pg_stat_replication"` <br>
+![](https://www.postgresql.vn/blog/images/master_slavecheck.jpg)
