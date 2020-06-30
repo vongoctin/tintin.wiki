@@ -6,8 +6,8 @@ Vậy còn chần chừ gì nữa, hãy thử nghiệm version 13 beta và cùng
 ## Tạo postgres user 
 `# useradd -m -s /bin/bash postgres`<br>
 ## Tiến hành Download source code PostgreSQL
-`# cd /usr/local/src <br>
-`# wget https://ftp.postgresql.org/pub/source/v13beta1/postgresql-13beta1.tar.gz <br>
+`# cd /usr/local/src `<br>
+`# wget https://ftp.postgresql.org/pub/source/v13beta1/postgresql-13beta1.tar.gz` <br>
 ![](https://www.postgresql.vn/blog/images/pg13_download.jpg)
 (Hoặc bạn có thể download từ windows PC rồi dùng WinSCP copy lên server linux)
 ## Tiến hành giải nén:
@@ -22,7 +22,7 @@ Vậy còn chần chừ gì nữa, hãy thử nghiệm version 13 beta và cùng
 
 ## Thực hiện build 
 _### Thực hiện cấu hình:_<br>
-`$ /usr/local/src/postgresql-13beta1 <br>
+`$ /usr/local/src/postgresql-13beta1 `<br>
 `./configure --with-icu --with-openssl --with-systemd`<br>
 _Chú ý: --with-systemd : hỗ trợ build với systemd_<br>
 
@@ -47,7 +47,7 @@ _Chú ý: --with-systemd : hỗ trợ build với systemd_<br>
 `$ echo 'export PATH=$PATH:/usr/local/pgsql/bin' > /etc/profile.d/postgres.sh`<br>
 ## Khởi tạo database cluster
 `$ initdb --encoding=UTF8 --locale=C -D $DATA_DIR`<br>
-`$ pg_ctl -D /usr/local/pgsql/data start
+`$ pg_ctl -D /usr/local/pgsql/data start`<br>
 <br>
 ![](https://www.postgresql.vn/blog/images/master/pg13_startdb.JPG)
 
