@@ -49,7 +49,7 @@ _Chú ý: --with-systemd : hỗ trợ build với systemd_<br>
 `$ initdb --encoding=UTF8 --locale=C -D $DATA_DIR`<br>
 `$ pg_ctl -D /usr/local/pgsql/data start`<br>
 <br>
-![](https://www.postgresql.vn/blog/images/master/pg13_startdb.JPG)
+![](https://www.postgresql.vn/blog/images/pg13_startdb.JPG)
 
 <br>
 **Như vậy bạn đã cài xong postgres 13 beta để trải nghiệm rồi**<br>
