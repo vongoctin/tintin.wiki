@@ -46,7 +46,7 @@ ví dụ:<br>
 `pg_ctl -D $PGDATA reload`<br>
 ![](https://github.com/vongoctin/pictures/blob/master/ssl05.PNG)
 
-## Step 4: Thực hiện testing kết nối với user key và chứng thực của user 
+## Step 5: Thực hiện testing kết nối từ client đến server với user key và chứng thực vừa tạo
 `psql 'host=192.168.56.102 port=5432 dbname=dbname01 user=testuser sslmode=verify-full sslcert=testuser.crt sslkey=testuser.key sslrootcert=root.crt'`
 ![](https://github.com/vongoctin/pictures/blob/master/ssl06.PNG)
 
