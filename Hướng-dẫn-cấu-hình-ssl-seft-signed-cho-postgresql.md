@@ -35,5 +35,23 @@ Kiểm tra certificate của user vừa tạo<br>
 `openssl verify -CAfile $PGDATA/root.crt -purpose sslclient testuser.crt`<br>
 ![](https://github.com/vongoctin/pictures/blob/master/ssl03.PNG)
 
+## Step 4: Thực hiện cho phép user và client kết nối đến server
+`sudo su - postgres`<br>
+`vi $PGDATA/pg_hba.conf`<br>
+`hostssl <dbname> <username> <Client IP Adress>/32 cert`<br>
+ví dụ:<br>
+`hostssl dbname01 testuser 192.168.56.102/32 cert`<br>
+`:wq`<br>
 
+`pg_ctl -D $PGDATA reload`<br>
+![](https://github.com/vongoctin/pictures/blob/master/ssl05.PNG)
+
+## Step 4: Thực hiện testing kết nối với user key và chứng thực của user 
+`psql 'host=192.168.56.102 port=5432 dbname=dbname01 user=testuser sslmode=verify-full sslcert=testuser.crt sslkey=testuser.key sslrootcert=root.crt'`
+![](https://github.com/vongoctin/pictures/blob/master/ssl06.PNG)
+
+Vậy là chúng ta đã cấu hình xong ssl self-signed cho postgresql. 
+Do khá bận nên tôi chỉ viết ngắn gọn cho trường hợp ssl mode verify-full. Bạn có thể tìm hiều và thử thêm cho các trường hợp khác.
+Hy vọng sẽ giúp ích được cho bạn!!!
+Cảm ơn
 
