@@ -27,4 +27,20 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 `pg_ctl restart -D  $PGDATA`<br>
 `test2=# create extension pg_hint_plan;`<br>
 `CREATE EXTENSION`<br>
+# 4. Testing và sử dụng pg_hint_plan
+`create table t1 (c1 int, c2 int, c3 int, dummy char(100));`<br>
+`create index t1_idx1 on t1 (c1, c2, c3);`<br>
+`create index t1_idx2 on t1 (c2, c3);`<br>
+`create index t1_idx3 on t1 (c3);`<br>
+`create index t1_idx4 on t1 (c1); `<br>
+  <br>
+`create table t2 (c1 int, c2 int, c3 int, dummy char(100));`<br>
+`create index t2_idx1 on t2 (c1, c2, c3);`<br>
+`create index t2_idx2 on t2 (c2, c3);`<br>
+`create index t2_idx3 on t2 (c3);`<br>
+  
+`create table t3 (c1 int, c2 int, c3 int, dummy char(100));`<br>
+`create index t3_idx1 on t3 (c1, c2, c3);`<br>
+`create index t3_idx2 on t3 (c2, c3);`<br>
+`create index t3_idx3 on t3 (c3); `<br>
 
