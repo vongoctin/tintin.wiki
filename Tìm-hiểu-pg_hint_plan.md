@@ -20,7 +20,7 @@ Cấu hình pg_hint_plan vào file config postgresql <br>
 `shared_preload_libraries = 'pg_hint_plan'` <br>
 Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <br>
 `pg_hint_plan.enable_hint = on` : bật hay tắt pg_hint_plan  <br>
-`pg_hint_plan.enable_hint_table = on` : bật hay tắt pg_hint_plan cho bảng <br>
+`pg_hint_plan.enable_hint_table = on` : bật hay tắt pg_hint_pl``an cho bảng <br>
 `pg_hint_plan.debug_print = on` : bật hay tắt chế độ debug <br>
 `pg_hint_plan.message_level = log`  bật hay tắt chế độ lưu log<br>
 ![](https://www.postgresql.vn/blog/images/pg_hint03.PNG)
@@ -48,31 +48,45 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 `insert into t2 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,10000) c1;`<br>
 `insert into t3 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,100) c1;`<br>
 
-> /*+ IndexScan(t1 t1_idx1) */
-> explain analyze
-> select *
-> from   t1
-> where  c1=1
-> and    c2=10
-> and    c3=100
+` /*+ IndexScan(t1 t1_idx1) */`
+` explain analyze`
+ `select *`
+ `from   t1`
+ `where  c1=1`
+ `and    c2=10`
+ `and    c3=100`
 
 ![](https://www.postgresql.vn/blog/images/pg_hint05.PNG)
-> /*+ IndexScan(t1 t1_idx4) */
-> explain analyze
-> select *
-> from   t1
-> where  c1=1
-> and    c2=10
-> and    c3=100
+`/*+ IndexScan(t1 t1_idx4) */`
+` explain analyze`
+ `select *`
+ `from   t1`
+ `where  c1=1`
+ `and    c2=10`
+ `and    c3=100`
+
 ![](https://www.postgresql.vn/blog/images/pg_hint06.PNG)
-> /*+ Leading(c b a) NestLoop(c b) HashJoin(c b a) */
-> explain analyze
-> select a.*, b.*, c.*
-> from   t1 a, t2 b, t3 c
-> where  a.c1=b.c1
-> and    a.c2=b.c2
-> and    a.c3=b.c3
-> and    b.c1=c.c1
-> and    b.c2=c.c2
-> and    b.c3=c.c3
+` /*+ Leading(c b a) NestLoop(c b) HashJoin(c b a) */`
+` explain analyze`
+ `select a.*, b.*, c.*`
+ `from   t1 a, t2 b, t3 c`
+ `where  a.c1=b.c1`
+ `and    a.c2=b.c2`
+ `and    a.c3=b.c3`
+ `and    b.c1=c.c1`
+ `and    b.c2=c.c2`
+ `and    b.c3=c.c3`
+
 ![](https://www.postgresql.vn/blog/images/pg_hint07.PNG)
+`/*+ Leading(a b c) HashJoin(a b) NestLoop(a b c) */`
+`explain analyze`
+`select a.*, b.*, c.*`
+`from   t1 a, t2 b, t3 c`
+`where  a.c1=b.c1`
+`and    a.c2=b.c2`
+`and    a.c3=b.c3`
+`and    b.c1=c.c1`
+`and    b.c2=c.c2`
+`and    b.c3=c.c3`
+
+![](https://www.postgresql.vn/blog/images/pg_hint08.PNG)
