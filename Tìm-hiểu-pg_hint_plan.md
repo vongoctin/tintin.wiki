@@ -90,3 +90,14 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 `and    b.c3=c.c3`
 
 ![](https://www.postgresql.vn/blog/images/pg_hint08.PNG)
+`INSERT INTO hint_plan.hints(norm_query_string, application_name, hints)`
+    `VALUES (`
+        `'explain analyze select * from t1 t where c1=?;',`
+        `'',`
+        `'SeqScan(t)'`
+    `);`
+<br>
+`select * from hint_plan.hints;`<br>
+`explain analyze select * from t1 t where c1=10;`<br>
+![](https://www.postgresql.vn/blog/images/pg_hint09.PNG)
+
