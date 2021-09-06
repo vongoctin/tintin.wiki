@@ -104,12 +104,49 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 Hoặc có thể đặt pg_hint_plan vào trong câu lệnh SQL<br>
 ![](https://www.postgresql.vn/blog/images/pg_hint10.JPG)
 # 5. Tìm hiểu thêm về các phương pháp truy xuất dự liệu
-<table class="blueTable"><thead><tr><th>Parameter</th>
-<th>Giá trị thiết lập</th>
-</tr></thead><tbody><tr><td>wal_level</td>
-<td>replica</td>
-</tr><tr><td>max_wal_senders</td>
-<td>số lượng SUBSCRIPTION + α (cho các kết nối replication khác)</td>
-</tr><tr><td>max_replication_slots</td>
-<td>số lượng SUBSCRIPTION + α (cho các kết nối replication khác)</td>
+<table class="blueTable"><thead><tr><th>Phương pháp scan</th>
+<th>Giải thích </th>
+</tr></thead><tbody><tr><td>SeqScan(table)</td>
+<td>Truy xuất theo thứ tự trên bảng</td>
+</tr><tr><td>TidScan(table)</td>
+<td>Truy xuất TID(Tuple ID0 trên bảng</td>
+</tr><tr><td>IndexScan(table[ index...])</td>
+<td>Truy xuất dựa theo index</td>
+</tr><tr><td>IndexOnlyScan(table[ index...])</td>
+<td>Chỉ truy xuất dựa theo index mà không truy cập table</td>
+</tr><tr><td>BitmapScan(table[ index...])</td>
+<td>Chỉ truy xuất dựa theo Bitmap</td>
+</tr><tr><td>IndexScanRegexp(table[ POSIX Regexp...])</td>
+<td>Truy xuất chỉ mục dựa theo các mẫu Regrex</td>
+</tr><tr><td>IndexOnlyScanRegexp(table[ POSIX Regexp...])</td>
+<td>Truy xuất chỉ mục dựa theo các mẫu Regrex mà không truy cập bảng</td>
+</tr><tr><td>BitmapScanRegexp(table[ POSIX Regexp...])</td>
+<td>Truy xuất Bitmap dựa theo các mẫu Regrex chỉ định</td>
+</tr><tr><td>NoSeqScan(table)</td>
+<td>Truy xuất không theo thứ tự</td>
+</tr><tr><td>NoTidScan(table)</td>
+<td>Truy xuất không theo TID</td>
+</tr><tr><td>NoIndexScan(table)</td>
+<td>Truy xuất không theo chỉ mục</td>
+</tr><tr><td>NoIndexOnlyScan(table)</td>
+<td>Truy xuất không theo chỉ mục mà không cần truy cập</td>
+</tr><tr><td>NoBitmapScan(table)</td>
+<td>Truy xuất không theo Bitmap</td>
+</tr></tbody></table><br>
+
+<table class="blueTable"><thead><tr><th>Phương pháp join</th>
+<th>Giải thích </th>
+</tr></thead><tbody><tr><td>NestLoop(table table[ table...])</td>
+<td>Vòng lặp lồng nhau bắt buộc cho các liên kết bao gồm các bảng được chỉ định.</td>
+</tr><tr><td>HashJoin(table table[ table...])</td>
+<td>Tạo kết nối dựa theo bảng băm của các bảng được chỉ định.</td>
+</tr><tr><td>MergeJoin(table table[ table...])</td>
+<td>Hợp nhất các liên kết của các bảng chỉ định</td>
+</tr><tr><td>NoNestLoop(table table[ table...])</td>
+<td>Ngược lại với Nestloop</td>
+</tr><tr><td>NoHashJoin(table table[ table...])</td>
+<td>Ngược lại với Hashjoin</td>
+</tr><tr><td>NoMergeJoin(table table[ table...])</td>
+<td>Ngược lại với MergeJoin</td>
+
 </tr></tbody></table><br>
