@@ -102,7 +102,7 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 ![](https://www.postgresql.vn/blog/images/pg_hint09.PNG)
 
 Hoặc có thể đặt pg_hint_plan vào trong câu lệnh SQL<br>
-![](https://www.postgresql.vn/blog/images/pg_hint10.PNG)
+![](https://www.postgresql.vn/blog/images/pg_hint10.JPG)
 # 5. Tìm hiểu thêm về các phương pháp truy xuất dự liệu
 <table class="blueTable"><thead><tr><th>Parameter</th>
 <th>Giá trị thiết lập</th>
