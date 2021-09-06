@@ -48,3 +48,12 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 `insert into t2 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,10000) c1;`<br>
 `insert into t3 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,100) c1;`<br>
 
+> /*+ IndexScan(t1 t1_idx1) */
+> explain analyze
+> select *
+> from   t1
+> where  c1=1
+> and    c2=10
+> and    c3=100
+
+![](https://www.postgresql.vn/blog/images/pg_hint05.PNG)
