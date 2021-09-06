@@ -57,3 +57,22 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 > and    c3=100
 
 ![](https://www.postgresql.vn/blog/images/pg_hint05.PNG)
+> /*+ IndexScan(t1 t1_idx4) */
+> explain analyze
+> select *
+> from   t1
+> where  c1=1
+> and    c2=10
+> and    c3=100
+![](https://www.postgresql.vn/blog/images/pg_hint06.PNG)
+> /*+ Leading(c b a) NestLoop(c b) HashJoin(c b a) */
+> explain analyze
+> select a.*, b.*, c.*
+> from   t1 a, t2 b, t3 c
+> where  a.c1=b.c1
+> and    a.c2=b.c2
+> and    a.c3=b.c3
+> and    b.c1=c.c1
+> and    b.c2=c.c2
+> and    b.c3=c.c3
+![](https://www.postgresql.vn/blog/images/pg_hint07.PNG)
