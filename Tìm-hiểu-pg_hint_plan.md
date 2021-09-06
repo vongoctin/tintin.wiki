@@ -101,5 +101,5 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 `explain analyze select * from t1 t where c1=10;`<br>
 ![](https://www.postgresql.vn/blog/images/pg_hint09.PNG)
 
-Hoặc có thể đặt pg_hint_plan vào trong câu lệnh SQL
+Hoặc có thể đặt pg_hint_plan vào trong câu lệnh SQL<br>
 ![](https://www.postgresql.vn/blog/images/pg_hint10.PNG)
