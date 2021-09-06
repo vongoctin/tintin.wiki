@@ -103,3 +103,13 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 
 Hoặc có thể đặt pg_hint_plan vào trong câu lệnh SQL<br>
 ![](https://www.postgresql.vn/blog/images/pg_hint10.PNG)
+# 5. Tìm hiểu thêm về các phương pháp truy xuất dự liệu
+<table class="blueTable"><thead><tr><th>Parameter</th>
+<th>Giá trị thiết lập</th>
+</tr></thead><tbody><tr><td>wal_level</td>
+<td>replica</td>
+</tr><tr><td>max_wal_senders</td>
+<td>số lượng SUBSCRIPTION + α (cho các kết nối replication khác)</td>
+</tr><tr><td>max_replication_slots</td>
+<td>số lượng SUBSCRIPTION + α (cho các kết nối replication khác)</td>
+</tr></tbody></table><br>
