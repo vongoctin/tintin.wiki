@@ -9,7 +9,7 @@ Nhờ đó mà ta có thể quyết định câu lệnh SQL được thực thi 
 Các version pg_hint_plan bạn có thể tải tại đây https://github.com/ossc-db/pg_hint_plan/releases
 
 tar xfz pg_hint_plan-REL12_1_3_7.tar.gz <br>
-![](https://www.postgresql.vn/blog/images/pg_hint01.PNG)<br>
+![](https://www.postgresql.vn/blog/images/pg_hint01.PNG)
 cd pg_hint_plan-REL12_1_3_7<br>
 make<br>
 make install<br>
