@@ -43,4 +43,8 @@ Ngoài ra bạn có thêm các thuộc tính sau vào file config postgresql: <b
 `create index t3_idx1 on t3 (c1, c2, c3);`<br>
 `create index t3_idx2 on t3 (c2, c3);`<br>
 `create index t3_idx3 on t3 (c3); `<br>
+![](https://www.postgresql.vn/blog/images/pg_hint04.PNG)
+`insert into t1 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,100000) c1;`<br>
+`insert into t2 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,10000) c1;`<br>
+`insert into t3 select 1, mod(c1,100), mod(c1,1000), 'dummy' from generate_series(1,100) c1;`<br>
 
