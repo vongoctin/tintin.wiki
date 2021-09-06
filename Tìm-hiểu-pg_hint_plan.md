@@ -5,3 +5,12 @@ Nhờ đó mà ta có thể quyết định câu lệnh SQL được thực thi 
 
 # 2. Qúa trình thực hiện một câu lệnh SQL:
   ![](https://www.postgresql.vn/blog/images/pghint_thucthisql.PNG)
+# 3. Cài đặt pg_hint_plan:
+Các version pg_hint_plan bạn có thể tải tại đây https://github.com/ossc-db/pg_hint_plan/releases
+
+tar xfz pg_hint_plan-REL12_1_3_7.tar.gz <br>
+cd pg_hint_plan-REL12_1_3_7<br>
+make<br>
+make install<br>
+![](https://www.postgresql.vn/blog/images/pg_hint01.PNG)<br>
+![](https://www.postgresql.vn/blog/images/pg_hint02.PNG)
